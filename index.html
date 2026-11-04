@@ -25,23 +25,25 @@
 </head>
 <body>
 <h1>bingus barcode Privacy Policy</h1>
-<p class="updated">Last updated: 2026-10-03</p>
+<p class="updated">Last updated: 2026-11-02</p>
 <p>bingus barcode ("the app") is an independent, unofficial utility that displays your university recreation-center entry barcode. The developer runs <strong>no servers of their own</strong> and receives <strong>none</strong> of your data. This policy explains, plainly, what the app stores on your device and what it sends, and to whom.</p>
 <h2>Summary</h2>
 <ul>
-  <li>To keep you signed in, the app stores your <strong>university NetID and password</strong> and your session token/cookies <strong>encrypted on your device only</strong>.</li>
+  <li>To keep you signed in, the app stores your <strong>university NetID and password</strong> and your session token <strong>encrypted on your device only</strong>. Its sign-in screen also keeps the university's sign-in cookies in the app's own private storage on the device.</li>
   <li>It sends your NetID and password <strong>only to your university's own login service</strong> (UC Riverside CAS, <code>auth.ucr.edu</code>) to sign you in, and sends the resulting session token <strong>only to the recreation system</strong> (<code>innosoftfusiongo.com</code>) to fetch your barcode.</li>
   <li>Nothing is ever sent to the developer or to any analytics, advertising, or third-party service.</li>
   <li>The app works only with UC Riverside recreation accounts.</li>
 </ul>
 <h2>What the app stores on your device</h2>
-<p>All of the following are stored <strong>only on your device</strong>: on Android in Android Keystore-backed encrypted storage (Jetpack Security <code>EncryptedSharedPreferences</code>), on iPhone in the iOS Keychain (this device only, never synced to iCloud). None of it is transmitted to the developer or any third party, and none is included in cloud backup or device-to-device transfer.</p>
+<p>All of the following are stored <strong>only on your device</strong>. Your sign-in details and session credentials are kept encrypted: on Android in Android Keystore-backed encrypted storage (Jetpack Security <code>EncryptedSharedPreferences</code>), on iPhone in the iOS Keychain (this device only, never synced to iCloud). The items below say where something is kept outside that encrypted storage. None of it is transmitted to the developer or any third party. On Android, none of it is included in cloud backup or device-to-device transfer; on iPhone the Keychain items never leave the device, and the rest follows the device's own backup settings.</p>
 <ul>
   <li><strong>Your UCR NetID and password.</strong> The app stores these so it can sign you back in automatically when your session expires, instead of making you log in repeatedly. They are used <strong>only</strong> to authenticate to UCR's own CAS login.</li>
   <li><strong>Session token and SSO cookies.</strong> Short-lived credentials the login returns, used to request your current barcode.</li>
-  <li><strong>Session timestamps.</strong> When your session token was last issued and last accepted, plus whether you are signed in. These contain no token, password or personal data; the app uses them only to open faster (to know when a sign-in will be needed). They are kept in ordinary app storage on the device, are also excluded from backup, and are deleted with Log out.</li>
+  <li><strong>Sign-in screen cookies.</strong> The sign-in screen's web view also keeps UCR and recreation-system sign-in cookies in the app's private web-view storage on the device (not in the encrypted storage). Log out deletes them.</li>
+  <li><strong>Session timestamps.</strong> When your session token was last issued and last accepted, plus whether you are signed in. These contain no token, password or personal data; the app uses them only to open faster (to know when a sign-in will be needed). They are kept in ordinary app storage on the device and are deleted with Log out.</li>
+  <li><strong>Display preference.</strong> Whether you turned on "Full brightness for scanning". No personal data; kept after Log out, removed when you uninstall the app.</li>
 </ul>
-<p>You can remove all of the above at any time with <strong>Log out</strong> (see Data deletion).</p>
+<p>You can remove all of the above except the display preference at any time with <strong>Log out</strong> (see Data deletion).</p>
 <h2>What the app transmits, and to whom</h2>
 <ul>
   <li><strong>To <code>auth.ucr.edu</code> (UC Riverside's login service):</strong> your NetID and password, to sign in — exactly as if you typed them into UCR's login page. This happens the first time you log in and automatically when your session later expires.</li>
@@ -53,7 +55,7 @@
   <li>No analytics, advertising, tracking, or third-party SDKs.</li>
   <li>No collection of contacts, location, photos, or device identifiers.</li>
   <li>No accounts, profiles, or cloud storage operated by the developer.</li>
-  <li>Release builds write <strong>no</strong> diagnostic log file. (Developer debug builds may write a local troubleshooting log to the app's private storage; those builds are not distributed.)</li>
+  <li>Release builds write <strong>no</strong> diagnostic log file. (Developer debug builds may write a local troubleshooting log to the app's own storage folder on the device; those builds are not distributed.)</li>
 </ul>
 <h2>Demo mode</h2>
 <p>The app includes a demo mode that shows a sample (fake) barcode with no login and no network access, so you can preview the app without an account.</p>
@@ -65,6 +67,7 @@
 <h2>Permissions</h2>
 <ul>
   <li><strong>Internet / Network state</strong> — required to sign in and retrieve your barcode, and to retry as soon as your connection comes back.</li>
+  <li><strong>Change network connectivity (Android)</strong> — lets the app use mobile data for its own requests while the Wi-Fi you are on isn't getting through. It sends the same requests as over Wi-Fi and changes nothing for other apps.</li>
 </ul>
 <p>The optional Quick Settings tile (Android) and the Siri / Shortcuts action (iPhone) only open the app; they read and send nothing.</p>
 <h2>A note on your credentials</h2>
