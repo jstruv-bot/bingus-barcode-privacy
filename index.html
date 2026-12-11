@@ -25,29 +25,34 @@
 </head>
 <body>
 <h1>bingus barcode Privacy Policy</h1>
-<p class="updated">Last updated: 2026-11-27</p>
+<p class="updated">Last updated: 2026-12-09</p>
 <p>bingus barcode ("the app") is an independent, unofficial utility that displays your university recreation-center entry barcode. The developer runs <strong>no servers of their own</strong> and receives <strong>none</strong> of your data. This policy explains, plainly, what the app stores on your device and what it sends, and to whom.</p>
 <h2>Summary</h2>
 <ul>
   <li>To keep you signed in, the app stores your <strong>university NetID and password</strong> and your session token <strong>encrypted on your device only</strong>. Its sign-in screen also keeps the university's sign-in cookies in the app's own private storage on the device.</li>
   <li>It sends your NetID and password <strong>only to your university's own login service</strong> (UC Riverside CAS, <code>auth.ucr.edu</code>) to sign you in, and sends the resulting session token <strong>only to the recreation system</strong> (<code>innosoftfusiongo.com</code>) to fetch your barcode.</li>
-  <li>Nothing is ever sent to the developer or to any analytics, advertising, or third-party service.</li>
+  <li>If you tap <strong>How busy?</strong>, the app fetches UCR Recreation's public live facility counts (<code>goboardapi.azurewebsites.net</code>) and public daily facility schedule (<code>api.reachcm.com</code>) to show current occupancy and whether rooms, courts, or pools are reserved. Nothing about you or your account is sent with those requests.</li>
+  <li>Nothing is ever sent to the developer or to any analytics, advertising, or other third-party service.</li>
   <li>The app works only with UC Riverside recreation accounts.</li>
 </ul>
 <h2>What the app stores on your device</h2>
-<p>All of the following are stored <strong>only on your device</strong>. Your sign-in details and session credentials are kept encrypted: on Android in Android Keystore-backed encrypted storage (Jetpack Security <code>EncryptedSharedPreferences</code>), on iPhone in the iOS Keychain (this device only, never synced to iCloud). The items below say where something is kept outside that encrypted storage. None of it is transmitted to the developer or any third party. On Android, none of it is included in cloud backup or device-to-device transfer; on iPhone the Keychain items never leave the device, and the rest follows the device's own backup settings.</p>
+<p>All of the following are stored <strong>only on your device</strong>. Your sign-in details and session credentials are kept encrypted: on Android in Android Keystore-backed encrypted storage (Jetpack Security <code>EncryptedSharedPreferences</code>), on iPhone in the iOS Keychain (this device only, never synced to iCloud). The items below say where something is kept outside that encrypted storage. None of it is transmitted to the developer or any third party. On Android, none of it is included in cloud backup or device-to-device transfer; on iPhone the Keychain items, local busy-hours history, and local visit log are excluded from backup and never leave the device, while session timestamps and the brightness setting in <code>UserDefaults</code> follow the device's own backup settings.</p>
 <ul>
   <li><strong>Your UCR NetID and password.</strong> The app stores these so it can sign you back in automatically when your session expires, instead of making you log in repeatedly. They are used <strong>only</strong> to authenticate to UCR's own CAS login.</li>
   <li><strong>Session token and SSO cookies.</strong> Short-lived credentials the login returns, used to request your current barcode.</li>
   <li><strong>Sign-in screen cookies and web storage.</strong> The sign-in screen's web view also keeps UCR and recreation-system sign-in cookies and those pages' web storage in the app's private web-view storage on the device (not in the encrypted storage). Log out deletes them.</li>
   <li><strong>Session timestamps and sign-in state.</strong> When your session token was last issued and last accepted, whether you are signed in, and whether the app must wait for you to log in yourself before signing in again (for example after UCR rejected the saved password). These contain no token, password or personal data; the app uses them only to open faster and to avoid sending your password when it shouldn't. They are kept in ordinary app storage on the device and are deleted with Log out.</li>
   <li><strong>Display preference and notice.</strong> Whether you turned on "Full brightness for scanning", and that you accepted the sign-in notice shown before the first login. No personal data; kept after Log out, removed when you uninstall the app.</li>
+  <li><strong>Local busy-hours history.</strong> When you open or refresh "How busy?", the app saves the public category occupancy percentages (Weights, Cardio, Climbing, Pool) by date and hour on your device (kept up to 60 days), along with your selected chart category. Contains no personal or account data, is excluded from backups, and never leaves your device; kept after Log out, removed when you uninstall the app.</li>
+  <li><strong>Local visit log and streaks.</strong> When the app displays a live entry barcode (not demo mode), it saves the calendar date on your device (at most once per day) to show your gym visit streak and 4-week visit grid. Excluded from backups, never leaves your device, and can be cleared anytime with <strong>Reset</strong> in the Visits dialog or by uninstalling the app.</li>
 </ul>
-<p>You can remove all of the above except the display preference and the notice at any time with <strong>Log out</strong> (see Data deletion).</p>
+<p>You can remove all of the above except the display preference, local busy-hours history, visit log, and the notice at any time with <strong>Log out</strong> (see Data deletion).</p>
 <h2>What the app transmits, and to whom</h2>
 <ul>
   <li><strong>To <code>auth.ucr.edu</code> (UC Riverside's login service):</strong> your NetID and password, to sign in — exactly as if you typed them into UCR's login page. This happens the first time you log in and automatically when your session later expires.</li>
   <li><strong>To <code>innosoftfusiongo.com</code> (the recreation system):</strong> your session token, to retrieve your current entry barcode.</li>
+  <li><strong>To <code>goboardapi.azurewebsites.net</code> (UCR Recreation's live-counts feed):</strong> a public request for current facility headcounts when you open or refresh "How busy?". Nothing about you, your device, or your sign-in is sent.</li>
+  <li><strong>To <code>api.reachcm.com</code> (UCR Recreation's daily schedule feed):</strong> a public request for today's facility schedule and reservations when you open or refresh "How busy?", used to mark spaces that are reserved or closed for public use. Nothing about you, your device, or your sign-in is sent.</li>
 </ul>
 <p>All network traffic uses HTTPS. No data is sent anywhere else, and nothing goes to the developer.</p>
 <h2>What the app does NOT do</h2>
@@ -61,7 +66,8 @@
 <p>The app includes a demo mode that shows a sample (fake) barcode with no login and no network access, so you can preview the app without an account.</p>
 <h2>Data deletion</h2>
 <ul>
-  <li><strong>Log out</strong> inside the app immediately deletes your stored NetID, password, session token, SSO cookies and the sign-in screen's web storage from the device.</li>
+  <li><strong>Log out</strong> inside the app immediately deletes your stored NetID, password, session token, SSO cookies, session timestamps and sign-in state, and the sign-in screen's web storage from the device.</li>
+  <li><strong>Reset</strong> inside Gym visits immediately deletes your local visit dates and streak log.</li>
   <li><strong>Uninstalling</strong> the app removes all stored data. (On iPhone, where the Keychain can outlive an uninstall, the app deletes any leftover sign-in data the first time it is opened after a reinstall.)</li>
 </ul>
 <h2>Permissions</h2>
